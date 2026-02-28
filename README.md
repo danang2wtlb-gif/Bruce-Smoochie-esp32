@@ -1,124 +1,181 @@
-# ESP32 Bruce Wireless Pentest Deck
-
-Standalone ESP32-S3 based wireless pentesting and embedded security research platform built on Bruce firmware.  
-Designed for hands-on wireless security analysis, wardriving, RF replay research, and physical red team simulations.
+# Bruce Smoochie: Standalone Wireless Pentest Deck
+> A portable, battery-powered multi-radio wireless security research and education platform built on ESP32-S3 and Bruce firmware.
 
 ---
 
-## Overview
+## What Is It?
 
-The ESP32 Bruce Wireless Pentest Deck is a portable, battery-powered multi-radio security research platform integrating Wi-Fi, Bluetooth, Sub-GHz RF, 2.4 GHz IoT communication, infrared, NFC, and GPS capabilities into a single standalone device.
+The Smoochie Board is a compact handheld device that consolidates Wi-Fi, Bluetooth/BLE, Sub-GHz RF, 2.4 GHz IoT, Infrared, NFC/RFID, and GPS into a single standalone unit. It runs a customized version of Bruce firmware and operates entirely off battery — no laptop required.
 
-The platform extends Bruce firmware with custom C++ modifications to enable direct on-device interaction with wireless protocols without requiring a tethered laptop.
-
-This project focuses on visibility, research, and authorized security testing in controlled environments.
+Built as a capstone research project at Pace University, it is designed for authorized wireless security testing, penetration testing education, red team lab simulations, and hands-on IoT security research.
 
 ---
 
-## Core Features
+## Hardware
 
-### Wi-Fi Analysis
+### Core
+
+| Component | Details |
+|---|---|
+| Microcontroller | ESP32-S3 (dual-core, integrated Wi-Fi + BLE) |
+| Display | 1.47" IPS TFT (172×320 RGB) |
+| Storage | LittleFS on internal flash (no SD card required) |
+| Battery | 800mAh Li-ion with TP4056 charging circuit |
+| Runtime | ~2–3 hours of active scanning on a full charge |
+
+### Wireless Modules
+
+| Module | Protocol | Frequency |
+|---|---|---|
+| Built-in (ESP32-S3) | Wi-Fi 802.11 b/g/n | 2.4 GHz |
+| Built-in (ESP32-S3) | Bluetooth / BLE | 2.4 GHz |
+| CC1101 | Sub-GHz RF | 315 / 433 / 868 / 915 MHz |
+| nRF24L01+PA/LNA | Proprietary IoT RF | 2.4 GHz |
+| IR Transceiver | Infrared (NEC, RC5, etc.) | — |
+| PN532 | NFC / RFID | 13.56 MHz |
+| NEO-6M | GPS (NMEA) | — |
+
+---
+
+## System Architecture
+
+The Smoochie Board integrates multiple wireless transceivers coordinated by the ESP32-S3 using SPI, I2C, and UART buses. The firmware implements a modular abstraction layer to allow protocol switching without requiring a reboot.
+
+- **SPI Bus:** CC1101, nRF24L01, TFT Display
+- **I2C Bus:** PN532 (NFC/RFID)
+- **UART:** GPS module
+- **Internal RF:** Wi-Fi and BLE via ESP32-S3 radio
+
+All modules operate under controlled power management to maintain stable battery performance during multi-protocol scanning.
+
+---
+
+## Capabilities
+
+### Wi-Fi
 - Real-time network scanning
-- Encryption identification (WEP, WPA, WPA2)
-- Signal strength monitoring
-- Wireless reconnaissance for authorized assessments
+- Encryption type identification (WEP, WPA, WPA2)
+- Signal strength monitoring and SSID enumeration
 
-### Bluetooth / BLE Discovery
-- Device enumeration
+### Bluetooth / BLE
+- Nearby device discovery
 - Advertising packet observation
-- Basic protocol interaction and visibility analysis
+- Basic protocol visibility and device fingerprinting
 
 ### Sub-GHz RF (CC1101)
-- Support for 315 / 433 / 868 / 915 MHz bands
-- Capture and replay of unencrypted RF signals
-- Demonstration of replay vulnerabilities in IoT systems
-- Spectrum observation for RF activity analysis
+- Signal capture and replay on 315 / 433 / 868 / 915 MHz
+- Demonstration of replay vulnerabilities in remotes, doorbells, and IoT sensors
+- Live spectrum activity visualization
 
 ### 2.4 GHz IoT (nRF24L01)
 - Packet capture and replay for low-power IoT devices
 - Demonstration of unsecured communication channels
-- Basic 2.4 GHz congestion visualization
+- 2.4 GHz band activity monitoring
 
-### Infrared (IR RX/TX)
-- Capture IR remote signals
-- Replay commands for research and demonstration
-- Educational visualization of unauthenticated IR protocols
+### Infrared
+- Capture IR signals from consumer remotes and devices
+- Replay commands to demonstrate unauthenticated IR control
+- Supports common protocols including NEC and RC5
 
 ### NFC / RFID (PN532)
-- Tag UID extraction
-- ISO/IEC 14443 compatible tag identification
-- RFID cloning research in controlled environments
+- Tag UID extraction and display
+- ISO/IEC 14443-4 compatible tag identification
+- MIFARE Classic 1K card detection
+- RFID security research in controlled environments
 
-### GPS Wardriving
-- Location logging during wireless surveys
-- Signal-to-location mapping
-- Data logging to LittleFS for structured analysis
-- Export support for mapping platforms
-
----
-
-## Hardware Architecture
-
-### Microcontroller
-- ESP32-S3
-  - Integrated Wi-Fi
-  - Integrated Bluetooth / BLE
-  - Dual-core architecture
-  - Optimized for embedded security applications
-
-### External Modules
-- CC1101 RF Transceiver (Sub-GHz)
-- nRF24L01 (2.4 GHz IoT)
-- PN532 (NFC / RFID)
-- Infrared Transceiver (RX/TX)
-- GPS Module
-
-### Storage
-- LittleFS for signal and log persistence
-
-### Power
-- Battery powered
-- Optimized firmware for 3+ hours of field operation
+### GPS Logging
+- Location tagging of wireless observations (NMEA data)
+- Wardriving support with signal-to-location correlation
+- Export-ready logs for mapping platforms
+- Stable GPS fix in 20–40 seconds outdoors with ceramic patch antenna
 
 ---
 
 ## Firmware
 
-Built on top of Bruce firmware with custom C++ extensions enabling:
+The Smoochie Board runs Bruce firmware with custom C++ extensions for:
 
-- Standalone RF replay
-- IR signal replay
-- RFID cloning support
-- GPS logging integration
-- Power optimization tuning
-
-The firmware is designed for standalone embedded security research without reliance on external computing devices.
+- Multi-radio coordination via SPI, I2C, and UART
+- On-device signal capture and replay workflows
+- LittleFS-based persistent logging (replaces SD card)
+- GPS-tagged event logging
+- Unified menu navigation via physical buttons and TFT display
+- Power-optimized operation for 2–3 hours of field use
 
 ---
 
-## Typical Workflow
+## Tested Results
 
-1. Power on device
-2. Select protocol mode (Wi-Fi, BLE, Sub-GHz, IR, NFC, etc.)
-3. Observe real-time wireless activity
-4. Capture and log relevant signals
-5. Analyze findings for defensive improvements
+| Test | Result |
+|---|---|
+| RFID UID read (MIFARE Classic 1K) | ✅ Successful — UID displayed on screen within 4cm range |
+| GPS satellite lock (outdoors) | ✅ Stable fix in 20–40 seconds |
+| Battery runtime (active scanning) | ✅ ~2–3 hours on 800mAh cell |
+| nRF24L01 signal capture | ✅ Validated |
+| CC1101 Sub-GHz detection | ✅ Confirmed on initialization |
+| IR send/receive | ✅ Successful capture and replay |
+| Wi-Fi scanning + Display (on battery) | ✅ Stable, no tethering required |
+
+---
+
+## Repository Structure
+
+```
+smoochie-board/
+|
+├── firmware/          # Bruce firmware extensions and custom modules
+├── hardware/          # Schematics, wiring diagrams, PCB files
+├── docs/              # Documentation and architecture diagrams
+├── images/            # Device photos and UI screenshots
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Usage Workflow
+
+1. Power on — device boots into Bruce firmware menu via battery
+2. Select a protocol mode (Wi-Fi, BLE, Sub-GHz, IR, NFC, GPS)
+3. Observe live wireless activity on the TFT display
+4. Capture or log signals as needed
+5. Analyze findings to identify weaknesses and improve defenses
+
+---
+
+## Use Cases
+
+- Wireless security education and classroom labs
+- Authorized penetration testing and red team simulations
+- IoT protocol vulnerability research
+- Pre-deployment wireless infrastructure assessment
+- Wardriving and RF signal mapping exercises
+- Hands-on training for cybersecurity students and practitioners
 
 ---
 
 ## Ethical Use & Legal Notice
 
-This project is strictly intended for:
+This device is intended strictly for:
 
-- Educational purposes
-- Authorized penetration testing
-- Security research in controlled environments
+- Authorized security testing with explicit written permission
+- Educational and research purposes in controlled environments
+- Legal penetration testing engagements
 
-All wireless testing must be conducted with explicit permission.  
-Unauthorized interception or replay of signals may violate local laws.
+**All wireless testing must be conducted with explicit permission from the network or device owner. Unauthorized interception or replay of signals may violate local, state, and federal laws including the Computer Fraud and Abuse Act (CFAA) and similar statutes.**
 
-The author assumes no responsibility for misuse.
+The authors assume no responsibility for misuse of this hardware or firmware.
 
 ---
 
-## Repository Structure
+## Authors
+
+**CYB691 Capstone, Pace University**
+
+- Arpit Dhameliya
+
+---
+
+## License
+
+MIT License
