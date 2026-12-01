@@ -1,0 +1,95 @@
+#ifndef Pins_Arduino_h
+#define Pins_Arduino_h
+
+#include <stdint.h>
+#include "soc/soc_caps.h"
+
+#define USB_VID 0x303a
+#define USB_PID 0x1001
+
+// ==========================================
+// 1. DISPLAY (ST7789 1.9" 170x320)
+// ==========================================
+#define TFT_WIDTH  170
+#define TFT_HEIGHT 320
+#define TFT_MOSI   11
+#define TFT_SCLK   12
+#define TFT_CS     46
+#define TFT_DC     9
+#define TFT_RST    10
+#define TFT_BL     3
+#define TFT_MISO   -1
+#define TOUCH_CS   -1
+
+// ==========================================
+// 2. NAVIGATION BUTTONS (Active LOW / 10K Pull-up)
+// ==========================================
+#define HAS_5_BUTTONS
+#define UP_BTN     14
+#define DW_BTN     13
+#define L_BTN      47
+#define R_BTN      21
+#define SEL_BTN    48
+#define BTN_ACT    LOW
+
+// ==========================================
+// 3. IR RECEIVER & TRANSMITTER
+// ==========================================
+#define LED        5   // IR TX (KY-005)
+#define RXLED      4   // IR RX (TSOP38438)
+#define IR_TX_PIN  5
+#define IR_RX_PIN  4
+
+// ==========================================
+// 4. CC1101 (Sub-GHz Transceiver - SPI)
+// ==========================================
+#define USE_CC1101_VIA_SPI
+#define CC1101_SCK_PIN  18
+#define CC1101_MISO_PIN 8
+#define CC1101_MOSI_PIN 17
+#define CC1101_SS_PIN   15
+#define CC1101_GDO0_PIN 16
+#define CC1101_GDO2_PIN 6
+
+// ==========================================
+// 5. nRF24L01+PA/LNA (2.4GHz Transceiver - SPI)
+// ==========================================
+#define USE_NRF24_VIA_SPI
+#define NRF24_CE_PIN    7
+#define NRF24_SS_PIN    35
+#define NRF24_SCK_PIN   36
+#define NRF24_MOSI_PIN  37
+#define NRF24_MISO_PIN  38
+
+// ==========================================
+// 6. PN532 NFC / RFID (I2C)
+// ==========================================
+#define PN532_RF_REST  -1
+#define PN532_IRQ      -1
+#define SDA            2
+#define SCL            1
+static const uint8_t SDA_PIN = 2;
+static const uint8_t SCL_PIN = 1;
+
+// ==========================================
+// 7. NEO-6M GPS (UART)
+// ==========================================
+#define GPS_SERIAL_RX  40
+#define GPS_SERIAL_TX  39
+#define GPS_BAUDRATE   9600
+
+// ==========================================
+// 8. SD CARD (Optional / LittleFS Default)
+// ==========================================
+#define SDCARD_CS   42
+#define SDCARD_SCK  20
+#define SDCARD_MISO 19
+#define SDCARD_MOSI 41
+
+// Default SPI Pins
+static const uint8_t SS   = 15;
+static const uint8_t MOSI = 17;
+static const uint8_t MISO = 8;
+static const uint8_t SCK  = 18;
+
+#endif /* Pins_Arduino_h */
